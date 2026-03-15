@@ -1,0 +1,26 @@
+# Python Virtual Environments (The most important part)
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+share/
+include/
+
+# Azure Functions Local Settings (Contains your Connection Strings/Secrets)
+local.settings.json
+
+# Python cache and temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+
+# VS Code settings
+.vscode/
+
+# Azure Functions extension files
+.python_packages/
+obj/
+bin/

@@ -1,0 +1,11 @@
+func init MyProjFolder --worker-runtime python --model V2
+
+func new --template "Http Trigger" --name MyHttpTrigger
+
+func new --template "Azure Queue Storage Trigger" --name MyQueueTrigger - didn't work 
+func new --template "Queue Trigger" --name MyQueueTrigger
+
+func new --template "Queue Trigger" --name MyQueueTrigger      
+Queue Name: [queuename] queuetrigger
+Storage Connection String: [QueueConnectionString] AzureWebJobsStorage                                                      
+The function "MyQueueTrigger" was created successfully from the "Queue Trigger" template.
