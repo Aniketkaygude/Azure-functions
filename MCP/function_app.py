@@ -3,27 +3,32 @@ import json
 
 app = func.FunctionApp()
 
+prop = json.dumps([
+    {
+        "propertyName": "name",
+        "propertyType": "string",
+        "description": "Enter your name",
+        "isRequired": True
+    }
+])
+
+
+prop2 = json.dumps([
+    {
+        "Name": "name",
+        "Type": "string",
+        "description": "Enter your name",
+        "isRequired": True
+    }
+])
+
 @app.mcp_tool_trigger(
-    arg_name="name",
+    arg_name="name",   # ✅ MUST match propertyName
     tool_name="Greet",
-    description="Greet with a name."
+    description="Greet with a name.",
+    tool_properties=prop
 )
-def greet(name):
-    
-    # Case 1: If it's JSON string → convert to dict
-    if isinstance(name, str):
-        try:
-            print("string")
-            name = json.loads(name)
-        except:
-            # If it's just plain string like "babe"
-            return f"Hello {name}"
-    
-    # Case 2: If it's dict (full MCP payload)
-    if isinstance(name, dict):
-        print("dictionary")
-        name = name.get("arguments", {}).get("name", "User")
-        return f"Hello {name}"
-    
-    # Fallback
-    return f"Hello User"
+def greet(name: str):
+    name = json.loads(name)
+    name = name.get("arguments").get("name")
+    return f"Hello {name}"
